@@ -24,6 +24,7 @@
 #define GFXRECON_DECODE_TEST_VULKAN_STAGE_TEST_UTIL_H
 
 #include "decode/decode_allocator.h"
+#include "decode/synthetic_id_allocator.h"
 #include "decode/vulkan_consumer_stage_base.h"
 #include "generated/generated_vulkan_decoder.h"
 
@@ -299,7 +300,7 @@ class CallLog : public VulkanConsumer
     // A capture id prints as itself. A synthetic id prints as S1, S2, … in the order the log first sees it.
     std::string Name(format::HandleId id)
     {
-        if ((id >> 63) == 0)
+        if (!SyntheticIdAllocator::IsSynthetic(id))
         {
             return std::to_string(id);
         }

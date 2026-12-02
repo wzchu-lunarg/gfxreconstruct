@@ -85,7 +85,8 @@ std::unique_ptr<VulkanStagePipeline> VulkanStagePipeline::Build(const StageNode*
             return nullptr;
         }
 
-        std::unique_ptr<VulkanConsumerStageBase> consumer = entry->create(StageContext{ node->params });
+        std::unique_ptr<VulkanConsumerStageBase> consumer =
+            entry->create(StageContext{ node->params, pipeline->id_allocator_ });
         if (consumer == nullptr)
         {
             GFXRECON_LOG_ERROR(

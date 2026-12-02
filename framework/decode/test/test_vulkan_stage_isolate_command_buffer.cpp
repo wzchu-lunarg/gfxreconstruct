@@ -48,7 +48,8 @@ class ChainRig : public StageRig
     ChainRig() { Connect({ &render_pass_stage_, &command_buffer_stage_ }); }
 
   private:
-    VulkanStageIsolateRenderPass    render_pass_stage_;
+    SyntheticIdAllocator            id_allocator_;
+    VulkanStageIsolateRenderPass    render_pass_stage_{ id_allocator_ };
     VulkanStageIsolateCommandBuffer command_buffer_stage_;
 };
 

@@ -464,7 +464,7 @@ void VulkanStageIsolateRenderPass::Split(Recording& recording, const ApiCallInfo
     else
     {
         // No spare command buffer available, allocate a new one.
-        synthetic_id = kSyntheticBit | next_synthetic_id_++;
+        synthetic_id = id_allocator_.Allocate();
         Emit(format::ApiCallId::ApiCall_vkAllocateCommandBuffers,
              call_info,
              EncodeAllocate(recording.device_id, recording.pool_id, synthetic_id).GetBytes());

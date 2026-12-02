@@ -38,6 +38,11 @@ std::unique_ptr<VulkanConsumerStageBase> CreateStage(const StageContext&)
     return std::make_unique<StageT>();
 }
 
+std::unique_ptr<VulkanConsumerStageBase> CreateIsolateRenderPass(const StageContext& context)
+{
+    return std::make_unique<VulkanStageIsolateRenderPass>(context.id_allocator);
+}
+
 // One entry per stage. A stage tree names a stage by its name here.
 constexpr StageRegistryEntry kStageRegistry[] = {
     { "isolate_command_buffer",
@@ -45,7 +50,7 @@ constexpr StageRegistryEntry kStageRegistry[] = {
       &CreateStage<VulkanStageIsolateCommandBuffer> },
     { "isolate_render_pass",
       "Give each render pass of a primary command buffer a command buffer of its own.",
-      &CreateStage<VulkanStageIsolateRenderPass> },
+      &CreateIsolateRenderPass },
 };
 
 } // namespace

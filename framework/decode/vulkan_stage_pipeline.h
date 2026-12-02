@@ -72,6 +72,9 @@ class VulkanStagePipeline
 
     VulkanStagePipeline() = default;
 
+    // Shared by every stage of the pipeline. It is declared before stages_, so it outlives them.
+    SyntheticIdAllocator id_allocator_;
+
     // In chain order. Each stage sends its calls to the stage after it, and the last one to the replay consumer.
     std::vector<Stage> stages_;
     VulkanConsumer*    root_ = nullptr;

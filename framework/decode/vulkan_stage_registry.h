@@ -23,6 +23,7 @@
 #ifndef GFXRECON_DECODE_VULKAN_STAGE_REGISTRY_H
 #define GFXRECON_DECODE_VULKAN_STAGE_REGISTRY_H
 
+#include "decode/synthetic_id_allocator.h"
 #include "decode/vulkan_consumer_stage_base.h"
 #include "util/defines.h"
 
@@ -40,6 +41,9 @@ struct StageContext
 {
     // The params of the node. Null when the node has none.
     const nlohmann::json& params;
+
+    // The allocator of the pipeline. A stage that adds handles takes their ids from it. It outlives the stage.
+    SyntheticIdAllocator& id_allocator;
 };
 
 // Returns nullptr when the stage cannot be created.

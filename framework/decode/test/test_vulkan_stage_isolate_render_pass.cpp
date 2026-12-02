@@ -37,7 +37,8 @@ class Rig : public StageRig
     Rig() { Connect({ &stage_ }); }
 
   private:
-    VulkanStageIsolateRenderPass stage_;
+    SyntheticIdAllocator         id_allocator_;
+    VulkanStageIsolateRenderPass stage_{ id_allocator_ };
 };
 
 using Lines = std::vector<std::string>;

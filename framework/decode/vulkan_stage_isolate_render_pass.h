@@ -23,6 +23,7 @@
 #ifndef GFXRECON_DECODE_VULKAN_STAGE_ISOLATE_RENDER_PASS_H
 #define GFXRECON_DECODE_VULKAN_STAGE_ISOLATE_RENDER_PASS_H
 
+#include "decode/synthetic_id_allocator.h"
 #include "generated/generated_vulkan_stage_command_buffer.h"
 #include "format/api_call_log.h"
 
@@ -100,6 +101,9 @@ struct CommandBufferInfo
 class VulkanStageIsolateRenderPass : public VulkanStageCommandBuffer
 {
   public:
+    // The stage takes the ids of the command buffers it allocates from id_allocator, which must outlive it.
+    explicit VulkanStageIsolateRenderPass(SyntheticIdAllocator& id_allocator) : id_allocator_(id_allocator) {}
+
     // Command pools
 
     void Process_vkCreateCommandPool(const ApiCallInfo& call_info, args::CreateCommandPool& args) override;
@@ -184,10 +188,8 @@ class VulkanStageIsolateRenderPass : public VulkanStageCommandBuffer
     // The parts go to the spare list when the pool has the reset bit, and to the dirty list otherwise.
     void Release(Recording& recording);
 
-    // Synthetic ids set the top bit. Capture ids count up from 1 and never reach it, so the two never collide.
-    static constexpr format::HandleId kSyntheticBit = 1ull << 63;
-
-    format::HandleId next_synthetic_id_ = 0;
+    // Gives the ids of the command buffers that the stage allocates.
+    SyntheticIdAllocator& id_allocator_;
 
     // The map holds the recording of each primary command buffer of the app, keyed by the app's id.
     std::unordered_map<format::HandleId, Recording> command_buffer_to_recording_map_;

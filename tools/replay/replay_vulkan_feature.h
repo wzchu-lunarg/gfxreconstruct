@@ -24,6 +24,7 @@
 #define GFXRECON_REPLAY_VULKAN_FEATURE_H
 
 #include "decode/vulkan_replay_options.h"
+#include "decode/synthetic_id_allocator.h"
 #include "decode/vulkan_stage_isolate_command_buffer.h"
 #include "decode/vulkan_stage_isolate_render_pass.h"
 #include "decode/vulkan_tracked_object_info_table.h"
@@ -73,6 +74,9 @@ class ReplayVulkanFeature : public ReplayPreProcessFeature<decode::VulkanReplayC
 
   private:
     decode::VulkanTrackedObjectInfoTable tracked_object_info_table_;
+
+    // Gives the ids of the handles that the stages add. It is declared before the stages, so it outlives them.
+    decode::SyntheticIdAllocator synthetic_id_allocator_;
 
     // These stages sit between the decoder and the replay consumer when --isolate-render-passes is set.
     std::unique_ptr<decode::VulkanStageIsolateRenderPass>    isolate_render_pass_stage_;

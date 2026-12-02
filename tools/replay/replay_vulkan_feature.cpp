@@ -805,7 +805,8 @@ void ReplayVulkanFeature::RegisterDecodeComponents(graphics::FpsInfo* fps_info)
         {
             // The first stage gives each render pass a command buffer of its own. The second stage gives each
             // command buffer a queue submit of its own. Both work on capture ids, so they come before replay.
-            isolate_render_pass_stage_    = std::make_unique<decode::VulkanStageIsolateRenderPass>();
+            isolate_render_pass_stage_ =
+                std::make_unique<decode::VulkanStageIsolateRenderPass>(synthetic_id_allocator_);
             isolate_command_buffer_stage_ = std::make_unique<decode::VulkanStageIsolateCommandBuffer>();
             isolate_render_pass_stage_->AddNext(isolate_command_buffer_stage_.get());
             isolate_command_buffer_stage_->AddNext(replay_consumer_.get());
