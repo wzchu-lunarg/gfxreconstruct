@@ -808,7 +808,7 @@ usage: gfxrecon.py replay [-h] [-p LOCAL_FILE] [--version] [--log-level LEVEL]
                           [--serialize-queue-submissions]
                           [--replay-event-plugin-path PATH]
                           [--replay-event-plugin-params PARAMS]
-                          [--isolate-render-passes]
+                          [--isolate-render-passes] [--stages FILE]
                           [--serialize-compute-and-transfer]
                           [--annotate-injected-commands]
                           [--remote-connect ADDRESS] [--remote-listen ADDRESS]
@@ -1082,6 +1082,9 @@ options:
   --isolate-render-passes
                         Put each render pass in its own command buffer and its own queue submit. Add
                         --idle-before-submit to run each submit after the previous one finishes.
+  --stages FILE
+                        Run the calls through stages before replay. FILE is the device path of a stage tree
+                        file. (forwarded to replay tool)
   --serialize-compute-and-transfer
                         Prevent compute dispatches from overlapping adjacent transfer work by injecting a barrier before
                         and after each dispatch. (forwarded to replay tool)

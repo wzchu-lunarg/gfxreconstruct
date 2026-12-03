@@ -46,11 +46,9 @@ std::unique_ptr<VulkanConsumerStageBase> CreateIsolateRenderPass(const StageCont
 // One entry per stage. A stage tree names a stage by its name here.
 constexpr StageRegistryEntry kStageRegistry[] = {
     { "isolate_command_buffer",
-      "Give each command buffer of a queue submit a queue submit of its own.",
+      "Give each command buffer a queue submit of its own.",
       &CreateStage<VulkanStageIsolateCommandBuffer> },
-    { "isolate_render_pass",
-      "Give each render pass of a primary command buffer a command buffer of its own.",
-      &CreateIsolateRenderPass },
+    { "isolate_render_pass", "Give each render pass a command buffer of its own.", &CreateIsolateRenderPass },
 };
 
 } // namespace

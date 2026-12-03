@@ -645,7 +645,7 @@ gfxrecon-replay         [-h | --help] [--version] [--cpu-mask <binary-mask>] [--
                         [--wait-before-frame MILLISECONDS]
                         [--serialize-queue-submissions]
                         [--replay-event-plugin-path <path>] [--replay-event-plugin-params <params>]
-                        [--isolate-render-passes]
+                        [--isolate-render-passes] [--stages <file>]
                         [--serialize-compute-and-transfer]
                         [--annotate-injected-commands]
                         [--remote-connect <address> | --remote-listen <address>]
@@ -938,6 +938,11 @@ Optional arguments:
   --isolate-render-passes
               Put each render pass in its own command buffer and its own queue submit. Add --idle-before-submit
               to run each submit after the previous one finishes.
+  --stages <file>
+              Run the calls through stages before replay. <file> is a stage tree file, for example:
+                { "version": 1,
+                  "tree": { "stage": "isolate_render_pass",
+                            "next": [ { "stage": "isolate_command_buffer" } ] } }
   --serialize-compute-and-transfer
               Prevent compute dispatches from overlapping adjacent transfer work by injecting a barrier before and after
               each dispatch.

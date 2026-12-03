@@ -169,6 +169,8 @@ struct VulkanReplayOptions : public ReplayOptions
     /// Put each render pass in its own command buffer and its own queue submit.
     bool isolate_render_passes{ false };
 
+    std::string stages_file;
+
     /// Prevent compute dispatches from overlapping adjacent transfer work by injecting
     /// a barrier before and after each dispatch.
     bool serialize_compute_and_transfer{ false };

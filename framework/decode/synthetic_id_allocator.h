@@ -29,15 +29,11 @@
 GFXRECON_BEGIN_NAMESPACE(gfxrecon)
 GFXRECON_BEGIN_NAMESPACE(decode)
 
-// Hands out the ids of the handles that stages add to the capture, such as the command buffers that
-// VulkanStageIsolateRenderPass allocates. All the stages of a pipeline take their ids from one allocator, so two
-// stages, or two copies of one stage, never hand out the same id.
-//
-// The allocator is not thread-safe. The stages of a pipeline run on the thread that decodes the capture.
+// Hands out the ids of the handles that stages add to the capture. All the stages of a pipeline take their ids from one
+// allocator, so two stages never hand out the same id.
 class SyntheticIdAllocator
 {
   public:
-    // Synthetic ids set the top bit. Capture ids count up from 1 and never reach it, so the two never collide.
     static constexpr format::HandleId kSyntheticBit = 1ull << 63;
 
     static constexpr bool IsSynthetic(format::HandleId id) { return (id & kSyntheticBit) != 0; }
